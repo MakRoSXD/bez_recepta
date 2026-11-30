@@ -147,24 +147,36 @@ body {
 		<script>
 // Самооновлення: файли гри мають версію в назві (bez-recepta-0.9.4.*), а цей index.html Pages кешує до 10 хв, тож
 // спершу питаємо version.json повз кеш. На сайті інша версія — перезавантажуємо сторінку з ?v= (новий ключ кешу).
+// Питаємо ОДРАЗУ, ще до рушія: у старої сторінки файлів рушія на сайті вже нема (404), і якби перевірка чекала
+// на рушій, сторінка впала б раніше, ніж дізналась про нову версію (так було з 0.9.3 → 0.9.4).
 const BR_VERSION = "0.9.4";
+function brReload(v) {
+	location.replace(location.pathname + '?v=' + encodeURIComponent(v));
+}
+const brVersionCheck = location.protocol === 'file:' ? Promise.resolve() : fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+	.then((r) => (r.ok ? r.json() : null))
+	.then((j) => {
+		const v = j && j.v ? String(j.v) : '';
+		if (v !== '' && v !== BR_VERSION && new URLSearchParams(location.search).get('v') !== v) {
+			brReload(v);
+			return new Promise(() => {});
+		}
+		return null;
+	}, () => null);
 function brVersionOk() {
-	if (location.protocol === 'file:') {
-		return Promise.resolve();
-	}
-	return fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
-		.then((r) => (r.ok ? r.json() : null))
-		.then((j) => {
-			const v = j && j.v ? String(j.v) : '';
-			if (v !== '' && v !== BR_VERSION && new URLSearchParams(location.search).get('v') !== v) {
-				location.replace(location.pathname + '?v=' + encodeURIComponent(v));
-				return new Promise(() => {});
-			}
-			return null;
-		}, () => null);
+	return brVersionCheck;
+}
+// Рушій не завантажився (старий кеш сторінки, файлу вже нема) — ще раз спитати версію й перезавантажитись.
+function brEngineMissing() {
+	fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+		const v = j && j.v ? String(j.v) : '';
+		if (v !== '' && v !== BR_VERSION) {
+			brReload(v);
+		}
+	}, () => {});
 }
 		</script>
-		<script src="bez-recepta-0.9.4.js"></script>
+		<script src="bez-recepta-0.9.4.js" onerror="brEngineMissing()"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"bez-recepta-0.9.4","experimentalVK":false,"fileSizes":{"bez-recepta-0.9.4.pck":40629136,"bez-recepta-0.9.4.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
