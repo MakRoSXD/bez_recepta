@@ -123,8 +123,8 @@ body {
 	font-size: 14px;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="bez-recepta-0.9.3.icon.png" />
-<link rel="apple-touch-icon" href="bez-recepta-0.9.3.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="bez-recepta-0.9.4.icon.png" />
+<link rel="apple-touch-icon" href="bez-recepta-0.9.4.apple-touch-icon.png"/>
 
 	</head>
 	<body>
@@ -138,16 +138,16 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="bez-recepta-0.9.3.png" alt="">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="bez-recepta-0.9.4.png" alt="">
 			<progress id="status-progress"></progress>
-			<div id="br-load-note">Перше завантаження — близько 70 МБ, далі гра відкривається з кешу браузера.</div>
+			<div id="br-load-note">Перше завантаження — близько 45 МБ, далі гра відкривається з кешу браузера.</div>
 			<div id="status-notice"></div>
 		</div>
 
 		<script>
-// Самооновлення: файли гри мають версію в назві (bez-recepta-0.9.3.*), а цей index.html Pages кешує до 10 хв, тож
+// Самооновлення: файли гри мають версію в назві (bez-recepta-0.9.4.*), а цей index.html Pages кешує до 10 хв, тож
 // спершу питаємо version.json повз кеш. На сайті інша версія — перезавантажуємо сторінку з ?v= (новий ключ кешу).
-const BR_VERSION = "0.9.3";
+const BR_VERSION = "0.9.4";
 function brVersionOk() {
 	if (location.protocol === 'file:') {
 		return Promise.resolve();
@@ -164,9 +164,9 @@ function brVersionOk() {
 		}, () => null);
 }
 		</script>
-		<script src="bez-recepta-0.9.3.js"></script>
+		<script src="bez-recepta-0.9.4.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"bez-recepta-0.9.3","experimentalVK":false,"fileSizes":{"bez-recepta-0.9.3.pck":69193004,"bez-recepta-0.9.3.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"bez-recepta-0.9.4","experimentalVK":false,"fileSizes":{"bez-recepta-0.9.4.pck":40629136,"bez-recepta-0.9.4.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -265,7 +265,12 @@ const engine = new Engine(GODOT_CONFIG);
 				}
 			},
 		})).then(() => {
-			setStatusMode('hidden');
+			const brNote = document.getElementById('br-load-note');
+			if (brNote) {
+				brNote.textContent = 'Запускаємо гру… уперше браузер готує графіку — до хвилини.';
+			}
+			window.brReady = () => setStatusMode('hidden');
+			setTimeout(window.brReady, 90000);
 		}, displayFailureNotice);
 	}
 }());
