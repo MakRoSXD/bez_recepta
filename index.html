@@ -112,8 +112,8 @@ body {
 	}
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="bez-recepta-0.9.6.icon.png" />
-<link rel="apple-touch-icon" href="bez-recepta-0.9.6.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="bez-recepta-0.9.7.icon.png" />
+<link rel="apple-touch-icon" href="bez-recepta-0.9.7.apple-touch-icon.png"/>
 
 	</head>
 	<body>
@@ -127,17 +127,17 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="bez-recepta-0.9.6.png" alt="">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="bez-recepta-0.9.7.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
 		<script>
-// Самооновлення: файли гри мають версію в назві (bez-recepta-0.9.6.*), а цей index.html Pages кешує до 10 хв, тож
+// Самооновлення: файли гри мають версію в назві (bez-recepta-0.9.7.*), а цей index.html Pages кешує до 10 хв, тож
 // спершу питаємо version.json повз кеш. На сайті інша версія — перезавантажуємо сторінку з ?v= (новий ключ кешу).
 // Питаємо ОДРАЗУ, ще до рушія: у старої сторінки файлів рушія на сайті вже нема (404), і якби перевірка чекала
 // на рушій, сторінка впала б раніше, ніж дізналась про нову версію (так було з 0.9.3 → 0.9.4).
-const BR_VERSION = "0.9.6";
+const BR_VERSION = "0.9.7";
 function brReload(v) {
 	location.replace(location.pathname + '?v=' + encodeURIComponent(v));
 }
@@ -164,9 +164,9 @@ function brEngineMissing() {
 	}, () => {});
 }
 		</script>
-		<script src="bez-recepta-0.9.6.js" onerror="brEngineMissing()"></script>
+		<script src="bez-recepta-0.9.7.js" onerror="brEngineMissing()"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"bez-recepta-0.9.6","experimentalVK":false,"fileSizes":{"bez-recepta-0.9.6.pck":40635792,"bez-recepta-0.9.6.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"bez-recepta-0.9.7","experimentalVK":false,"fileSizes":{"bez-recepta-0.9.7.pck":40672912,"bez-recepta-0.9.7.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
